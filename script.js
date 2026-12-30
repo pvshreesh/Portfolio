@@ -63,25 +63,51 @@ selectStage(3);
 revealHash();
 window.addEventListener("hashchange", revealHash);
 
-document.querySelectorAll("[data-open-details]").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.getElementById(link.dataset.openDetails).open = true;
-  });
-});
-
+// Keep the plain navigation available if the script never runs.
+const header = document.querySelector(".site-header");
+const nav = header.querySelector(".site-nav");
+const menu = header.querySelector(".menu-toggle");
 const navLinks = [...document.querySelectorAll(".site-nav a")];
-const sectionObserver = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    navLinks.forEach((link) => {
-      if (link.hash === "#" + entry.target.id) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  }
-}, { rootMargin: "-10% 0px -65% 0px" });
+const sections = [...navLinks, header.querySelector(".contact-link")].map(link => document.querySelector(link.hash));
+document.documentElement.classList.add("enhanced");
+menu.hidden = false;
 
-navLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.hash)));
-sectionObserver.observe(document.getElementById("home"));
+function setMenu(open) {
+  nav.classList.toggle("expanded", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menu.addEventListener("click", () => {
+  const opening = !nav.classList.contains("expanded");
+  setMenu(opening);
+  if (opening) navLinks[0].focus();
+});
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("expanded")) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+matchMedia("(max-width: 740px)").addEventListener("change", () => setMenu(false));
+
+function markSection() {
+  const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+  const current = atEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .32);
+  for (const link of navLinks) {
+    if (link.hash === "#" + current?.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+const observer = new IntersectionObserver(markSection, { rootMargin: "-30% 0px -68% 0px" });
+sections.forEach(section => observer.observe(section));
+// Observe the end separately for contact sections shorter than the viewport.
+new IntersectionObserver(markSection, { threshold: 1 }).observe(document.querySelector("footer"));
+markSection();

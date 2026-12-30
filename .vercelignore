@@ -1,0 +1,11 @@
+# Local browser checks, captures and preview tooling
+test-results/
+tests/
+server.mjs
+*.md
+
+# The remote build recreates the public folder from source.
+dist/
+node_modules/
+.env*
+*.log

@@ -22,6 +22,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.match(await page.title(), /Venkata Shreesh Poojari/);
     assert.equal(await page.locator('h1').count(), 1);
+    await page.locator('#travelmate summary').click();
     for (const tab of await page.getByRole('tab').all()) {
       await tab.click();
       assert.equal(await tab.getAttribute('aria-selected'), 'true');
@@ -30,11 +31,12 @@ try {
     assert.equal(await page.getByRole('tab').count(), 6);
     assert.equal((await page.reload()).status(), 200);
     assert.equal(await page.getByRole('tabpanel').getAttribute('id'), 'stage-itinerary');
-    for (const summary of await page.locator('details summary').all()) await summary.click();
+    for (const summary of await page.locator('#fashion-ai summary, #accio summary').all()) await summary.click();
     assert.equal(await page.locator('details[open]').count(), 3);
     await page.locator('.product-capture').scrollIntoViewIfNeeded();
     await page.locator('.product-capture img').evaluate((image) => image.decode());
-    for (const link of await page.locator('.site-nav a').all()) {
+    for (const link of await page.locator('.site-nav a, .contact-link').all()) {
+      if (!await link.isVisible()) await page.locator('.menu-toggle').click();
       await link.click();
       assert.ok(page.url().endsWith(await link.getAttribute('href')));
     }
@@ -44,20 +46,21 @@ try {
     report.viewports.push({ width, height, refresh: 'passed', navigation: 'passed', architecture: 'passed', disclosures: 'passed', accessibility: 'passed' });
     console.log(width + 'px: production browser checks passed');
   }
-  for (const file of ['index.html', 'styles.css', 'script.js', 'assets/favicon.svg', 'assets/manrope-latin.woff2', 'assets/accio-overview.png', 'assets/venkata-shreesh-poojari-resume.pdf', 'assets/Resume_Venkata Shreesh Poojari.pdf']) {
+  for (const file of ['index.html', 'styles.css', 'script.js', 'assets/motion.js', 'assets/share.jpg', 'assets/network.webp', 'assets/projects.webp', 'assets/favicon.svg', 'assets/manrope-latin.woff2', 'assets/accio-overview.png', 'assets/venkata-shreesh-poojari-resume.pdf', 'assets/Resume_Venkata Shreesh Poojari.pdf']) {
     const response = await context.request.get(new URL(file === 'index.html' ? './' : file, base).href);
     assert.equal(response.status(), 200, file);
     assert.deepEqual(await response.body(), await readFile(new URL('../' + file, import.meta.url)), file + ' must match the approved local file');
     if (file.endsWith('.pdf')) assert.match(response.headers()['content-type'], /application\/pdf/);
     report.assets.push({ file, status: 200, matchesLocal: true });
   }
-  const popupPromise = page.waitForEvent('popup');
-  await page.locator('.hero-actions a[href$=".pdf"]').click();
-  const popup = await popupPromise;
-  await popup.waitForLoadState('domcontentloaded');
-  assert.ok(popup.url().endsWith('/assets/venkata-shreesh-poojari-resume.pdf'));
-  await popup.close();
-  assert.equal(await page.locator('.contact-email').getAttribute('href'), 'mailto:pvshreesh6@gmail.com');
+  await page.goto(base.href);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('.hero-actions a[download]').click()
+  ]);
+  assert.deepEqual(await readFile(await download.path()), await readFile(new URL('../assets/venkata-shreesh-poojari-resume.pdf', import.meta.url)));
+  assert.equal(await page.locator('.contact-email').getAttribute('href'), 'mailto:venkatashreeshp@gmail.com');
+  assert.equal(await page.locator('[href^="tel:"]').getAttribute('href'), 'tel:+17328513264');
   for (const url of await page.locator('a[href^="https:"]').evaluateAll((links) => [...new Set(links.map((link) => link.href))])) {
     const response = await context.request.get(url);
     const blocked = new URL(url).hostname.endsWith('linkedin.com') && [403, 429, 999].includes(response.status());
@@ -66,9 +69,8 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'smooth');
-  await page.locator('.button').first().hover();
-  await page.waitForTimeout(200);
-  assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  await page.getByRole('button', {name: 'Pause motion'}).click();
+  assert.ok(await page.getByRole('button', {name: 'Resume motion'}).isVisible());
   assert.deepEqual(report.errors, []);
   await writeFile(new URL('../test-results/production.json', import.meta.url), JSON.stringify(report, null, 2));
   console.log('PASS: HTTPS, refresh, assets, current PDF, contact links, interactions and mobile layout.');

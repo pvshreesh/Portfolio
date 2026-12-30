@@ -1,3 +1,40 @@
+# AI software engineering portfolio
+
+December 2026. The home screen prioritizes the name, AI Software Engineer role at PolyAI and a direct PDF download. The experience section also offers a PDF preview.
+
+## Content sources
+
+The December résumé is authoritative for roles, dates, results, education and contact information. Both PDF paths serve its exact bytes. The professional script informs the explanations of interruption handling, retrieval, background processing and meeting controls. Examples from the script do not establish specific customer deployments. The Darwinbox query improvement was a target. The TravelMate percentages are the owner's reported project results.
+
+TravelMate and Fashion AI are featured in the résumé. Accio remains as a supplementary project from the previous site, with links to its repository and interface capture. All three cover illustrations are conceptual. The TravelMate walkthrough uses local examples and makes no external requests.
+
+## Motion and artwork
+
+The opening artwork is a 3D neural network rendered in the browser by `assets/motion.js`. The script connects neighboring points in space once and projects the moving points and light pulses on a canvas. Cursor movement tilts the network. A fixed random seed keeps its starting orientation consistent. Reduced motion uses one still frame, and visitors without JavaScript see `assets/network.webp`, a WebP export of that frame. The social preview in `assets/share.jpg` is a 1200 × 630 browser capture of the opening artwork and text.
+
+Scroll progress and the experience timeline use native CSS scroll animations where available. The page, illustrations and project disclosures remain usable without JavaScript. The built-in Imagegen tool created the three project illustrations below.
+
+<details>
+<summary>Project illustration prompt for assets/projects.webp</summary>
+
+```text
+Use case: stylized-concept
+Create a vertical triptych of three separate widescreen cinematic illustrations. Single tall 2:3 image consisting of three stacked equal-height edge-to-edge panoramic images (each in a wide 2:1 aspect ratio). Each scene occupies exactly one third of the image's height. Horizontal straight cuts at exactly 1/3 and 2/3. No dividers, no borders, absolutely no text or typography.
+A premium, art-directed series of three beautifully rendered data sculptures for an AI engineer's projects. All three frames are on an inky near-black backdrop, illuminated with glowing dots, intricate fine digital point clouds and sweeping fiber-optic light with subtle depth of field. Each frame is a different color. Stylish high contrast, cinematic VFX quality. Elegant and minimal. Important subjects centered in each frame, with dark breathing room on all sides; each individual scene fades to near-black on the top and bottom edges.
+TOP THIRD ONLY: color is electric ice cyan blue. A bird's eye view flight over dark 3D topographic wireframe mountains with an illuminated ribbon of light tracing a winding journey along peaks into the distance, bright small glossy white cyan pinpoints marking 3 locations on the path. Magical atmospheric mountains receding to a blue horizon, glowing with fine gridded contours. No globe. No UI.
+MIDDLE THIRD ONLY: color is beautiful vivid violet, indigo and lavender. A single iridescent fashionable high collar puffer jacket floating in mid-air in the center, rotated a little to show a striking dramatic three-quarter view. Lit along its edges with purple rim light. Its right half dissolves into hundreds of tiny lavender digital particles and fine garment wireframe mesh, like a fashion object being scanned. No humans, no head, no hanger, no logos. Cinematic black backdrop with violet ambient glow and sparse floating dust.
+BOTTOM THIRD ONLY: color is golden amber and soft copper. A knowledge graph floating in space seen from within: a radiant large spherical glowing amber node in center connected to a complex network of smaller glowing beads by fine threads of light, expansive and dimensional like a luminous branching neuron. Deep black with shallow depth of field, a few out of focus large nodes on edges. No letters, no symbols, no text whatsoever.
+Respect the even three-way vertical split with exactly equal height allocations.
+```
+
+</details>
+
+---
+
+## Archived September 2026 design notes
+
+The following audit covers the previous design. Its content choices and performance assumptions belong to that release.
+
 # The engineering folio
 
 Redesign of Venkata Shreesh Poojari's portfolio, September 2026. The audit and direction below were established before changing the site. The intended audience is recruiters and engineering teams hiring Full Stack, Software, and AI Engineers.

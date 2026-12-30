@@ -1,4 +1,19 @@
-# Final quality pass
+# Portfolio quality checks
+
+## December 2026 redesign
+
+The December 30 production checks passed on [the live site](https://portfolio-pink-nu-41.vercel.app/) at 1440, 768 and 390 pixels. They verified the download, contact links, animation controls, case studies and accessibility. The September results are archived below.
+
+- The browser suite exercises 320 × 568, 390 × 844, 768 × 1024, 1024 × 768, 1280 × 720, 1440 × 1000 and 1920 × 1080. It verifies that the download is in the opening viewport and tests six TravelMate stages, three disclosures and navigation at each size.
+- The downloaded PDF and both public filenames match the supplied December résumé byte for byte. The contact links match the email, telephone, LinkedIn and GitHub details in that PDF.
+- Automated accessibility scans run at 390, 768 and 1440 pixels with the case studies closed and expanded. They found no violations. Further checks cover keyboard navigation, the mobile menu, 200% text scaling, motion preferences, pausing and resuming, and disabled JavaScript.
+- The separate normal-motion review checked the experience and project anchors, the contact action, returning to the top and pausing canvas work behind the header. Additional visual reviews included 375 × 667 and 2560 × 1080.
+- All HTML fragments resolve. The build contains 13 public files matching their sources. The GitHub profile, LinkedIn, Fashion AI and Accio links returned HTTP 200 during the local review.
+- The throttled mobile run requested about 84 KB including the network renderer. The browser tests check the still network with reduced motion and the WebP fallback without JavaScript. Project illustrations and the Accio capture load on demand. The current simulated timings and screenshots are written under `test-results/` by `npm test`.
+
+These are emulated Chrome checks. They do not establish behavior on physical devices or in Safari. Run the separate HTTPS suite after deploying.
+
+## September 2026 release archive
 
 Production is now available at https://portfolio-pink-nu-41.vercel.app. The production browser check passed at 1440, 768, and 390px: HTTPS, refresh, navigation, architecture stages, disclosures, accessibility scans, image/font/CSS/JavaScript loading, and resume opening. No browser errors were recorded. Public assets match the approved files; development files return 404. GitHub links returned 200; LinkedIn blocks automated access with 999. See DEPLOYMENT.md for deployment details and the remaining optional GitHub auto-deployment connection.
 

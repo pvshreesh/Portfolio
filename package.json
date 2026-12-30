@@ -2,7 +2,7 @@
   "name": "venkata-shreesh-portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "Engineering portfolio of Venkata Shreesh Poojari — Full Stack and AI Engineer",
+  "description": "Engineering portfolio of Venkata Shreesh Poojari — AI Software Engineer",
   "scripts": {
     "dev": "node server.mjs",
     "build": "node build.mjs",

@@ -2,7 +2,7 @@
 
 **Live:** https://portfolio-pink-nu-41.vercel.app
 
-Static HTML, CSS, and JavaScript portfolio. Production needs no application server, environment variables, or runtime dependencies.
+AI software engineering portfolio with a downloadable résumé, experience timeline, interactive case studies and direct contact links. The static site runs without a backend or third-party runtime packages.
 
 ## Local preview
 
@@ -40,10 +40,11 @@ The production check validates HTTPS, asset bytes, refresh, navigation, project 
 
 - `index.html`: portfolio content and architecture descriptions.
 - `styles.css`: visual design and responsive behavior.
-- `script.js`: architecture tabs, section navigation, and deep links.
-- `assets/`: local font, favicon, project capture, and current resume.
+- `script.js` handles architecture tabs, the mobile menu, section navigation and deep links.
+- `assets/motion.js` projects a rotating 3D network of connected points and reveals sections on scroll. Visitors can pause the animation. Reduced motion shows a still network and background tabs suspend animation.
+- `assets/` holds the illustrations, social preview image, font, favicon, project capture and résumé.
 - `assets/venkata-shreesh-poojari-resume.pdf`: canonical resume; the older filename contains an identical copy for existing inbound links.
 
-Keep both resume filenames current. TravelMate has no verified public repository/live URL yet; no placeholder link is published.
+Keep both résumé filenames current. If the public domain changes, update the Open Graph URLs in `index.html`. TravelMate has an illustrated walkthrough in place of an external demo.
 
 [Design and content provenance](DESIGN.md) | [Design quality review](QUALITY.md)

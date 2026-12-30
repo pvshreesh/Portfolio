@@ -4,10 +4,9 @@
 
 - Production URL: https://portfolio-pink-nu-41.vercel.app
 - Vercel project: `portfolio-72d1/portfolio`.
-- Published source commit: `7e2f3cbf398f37ae1352e3a45ebed57232478ca8`.
-- Deployment ID: `dpl_73NeyM5PbyWiFGNCQSM4YqGbhzWT`.
-- Status: production READY; anonymous HTTPS access verified.
-- Browser verification passed at desktop, tablet, and mobile widths. Homepage refresh, six architecture stages, case studies, navigation, PDF opening, assets, accessibility, and browser error checks passed. GitHub links returned 200. LinkedIn returned its automation-blocking status 999 and requires a normal-browser check.
+- The December 30, 2026 release was published from the local working tree using the Vercel CLI.
+- The production deployment [dpl_DYDQAfNTGcqspBAQCMr8YjAwruZd](https://vercel.com/portfolio-72d1/portfolio/DYDQAfNTGcqspBAQCMr8YjAwruZd) reached READY and was assigned to the existing public URL.
+- The public HTTPS site passed Chrome checks at 1440, 768 and 390 pixels. These covered page refresh, all six architecture stages, case studies, navigation, the résumé download, contact links, animation controls, file contents and accessibility. GitHub and LinkedIn returned HTTP 200.
 - Automatic deployments on GitHub pushes are not connected yet: Vercel's repository integration rejected access. The current site is publicly deployed and does not depend on completing that integration.
 
 ## Audit and hosting decision
